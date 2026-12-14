@@ -1,0 +1,45 @@
+body {
+    font-family: sans-serif;
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 0 16px;
+}
+.hidden {display: none;}
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #416020;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 16px;
+}
+.btn-small {
+    font-size: 14px;
+    color: #71cb10;
+}
+.day {margin-bottom: 24px;}
+.day h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 4px;
+}
+.lesson {display: grid;
+    grid-template-columns: 110px 60px 1fr 120px;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+.lesson .time {
+    color: #333;
+    font-weight: 500;
+}
+.lesson .num {color: #888;}
+.lesson .meta {color: #666; font-size: 14px;}
+.lesson .room {color: #888; text-align: right;}
