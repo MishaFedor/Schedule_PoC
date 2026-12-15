@@ -74,7 +74,8 @@ app.get('/api/my_schedule', async (req, res, next) => {
 
   try {
     const response = await fetch(
-      `${API_URL}/schedule?email=${encodeURIComponent(userEmail)}`
+      `${API_URL}/schedule?email=${encodeURIComponent(userEmail)}`,
+      {signal: AbortSignal.timeout(3000)}
     );
 
     if (response.status === 404) {
