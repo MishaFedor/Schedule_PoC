@@ -2,7 +2,15 @@
   "name": "mypoc",
   "version": "1.0.0",
   "main": "backend.js",
-  "scripts": {"test": "echo \"Error: no test specified\" && exit 1"},
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node --experimental-sqlite backend.js",
+    "start_api": "node --experimental-sqlite api.js",
+    "create_db": "node --experimental-sqlite seed.js"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
