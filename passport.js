@@ -8,15 +8,23 @@ module.exports = (passport) => {
       callbackURL: 'http://localhost:4200/auth/google/callback'
     },
     (accessToken, refreshToken, profile, done) => {
-      return done(null, profile);
+      const email = profile.emails?.[0]?.value ?? null;
+      const name = profile.displayName ?? '';
+      
+      if (!email) {
+        return done(null, false, {message: 'Google не вернул email'});
+      }
+
+      return done(null, {email, name});
     }
   ));
 
   passport.serializeUser((user, done) => {
-    done(null, user);
+    done(null, {email: user.email, name: user.name});
   });
 
-  passport.deserializeUser((obj, done) => {
-    done(null, obj);
+  passport.deserializeUser((user, done) => {
+    if (!user?.email) return done(null, false);
+    done(null, user);
   });
 };
