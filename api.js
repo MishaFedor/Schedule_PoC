@@ -5,6 +5,8 @@ const {DatabaseSync} = require('node:sqlite');
 const app = express();
 const PORT = 4201;
 
+const DELAY_MS = Number(process.env.DELAY_MS ?? 400);
+
 const db = new DatabaseSync(path.join(__dirname, 'schedule.db'));
 
 try {
@@ -15,7 +17,7 @@ try {
   process.exit(1);
 }
 
-app.get('/schedule', (req, res) => {
+app.get('/schedule', async (req, res) => {
   const email = req.query.email;
 
   if (!email || typeof email !== 'string') {
@@ -23,6 +25,10 @@ app.get('/schedule', (req, res) => {
   }
 
   try {
+    if (DELAY_MS > 0) {
+      await new Promise(r => setTimeout(r, DELAY_MS));
+    }
+    
     const user = db.prepare(
       `SELECT id, name FROM users WHERE email = ?`
     ).get(email);
