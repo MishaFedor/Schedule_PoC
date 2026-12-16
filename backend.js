@@ -60,7 +60,7 @@ app.get('/api/my_schedule', async (req, res, next) => {
     return res.status(401).json({error: 'Ошибка авторизации. Войдите через Google'});
   }
 
-  const userEmail = req.user.emails[0].value;
+  const userEmail = req.user.email;
   const cached = cache.get(userEmail);
   if (cached !== undefined) {
     console.log(`[CACHE HIT] для ${userEmail}`);
